@@ -1,4 +1,4 @@
-import axios, { type AxiosResponse } from "axios";
+import axios from "axios";
 import type { Movie } from "../types/movie";
 
 interface MoviesHttpResponse {
@@ -20,7 +20,7 @@ export const fetchMovies = async (query: string): Promise<Movie[]> => {
     },
   };
 
-  const response: AxiosResponse<MoviesHttpResponse> = await axios.get(
+  const response = await axios.get<MoviesHttpResponse>(
     "https://api.themoviedb.org/3/search/movie",
     options
   );
